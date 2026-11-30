@@ -21,12 +21,17 @@ IMPORTANTE: no abra el archivo .zip directamente en Android Studio. Descomprima
 el ZIP y abra la CARPETA que contiene settings.gradle.kts.
 
 1. Descomprima EcoInvernadero.zip.
-2. Android Studio > File > Open > seleccione la carpeta EcoInvernadero.
+2. Android Studio > File > Open > seleccione la carpeta EcoInvernadero que se
+   crea al extraer (debe contener settings.gradle.kts y la carpeta app/).
 3. Espere la sincronizacion de Gradle.
-4. Ejecute la configuracion "app" en un emulador o telefono con Android 7.0+.
+4. Elija el dispositivo Pixel_8 (o su telefono) y ejecute la configuracion
+   "app".
 
-Si usa InvernaderoIoT-EVA3-AndroidStudio.zip, ya trae local.properties para este
-equipo. El APK listo para instalar esta en dist/EcoInvernadero-debug.apk.
+Ambos ZIP (EcoInvernadero.zip e InvernaderoIoT-EVA3-AndroidStudio.zip) ya
+incluyen local.properties con la ruta del SDK de este equipo. Si abre el
+proyecto en otro PC y aparece "SDK location not found", vaya a
+File > Project Structure > SDK Location y seleccione el Android SDK.
+El APK listo para instalar esta en dist/EcoInvernadero-debug.apk.
 Pasos detallados en ABRIR_AQUI.txt.
 
 Credencial inicial de la app: usuario "admin", contrasena "Admin123!".

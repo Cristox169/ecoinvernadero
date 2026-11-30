@@ -3,29 +3,37 @@ COMO EJECUTAR EN ANDROID STUDIO
 
 El archivo .zip NO se abre directamente como proyecto. Hay que descomprimirlo.
 
-1. Descomprima EcoInvernadero.zip (o InvernaderoIoT-EVA3-AndroidStudio.zip).
+PASOS
+-----
+1. Clic derecho sobre el ZIP > "Extraer todo" (o abrirlo y pulsar Extraer).
 2. En Android Studio: File > Open.
 3. Seleccione la carpeta que contiene settings.gradle.kts.
-   - En EcoInvernadero.zip suele ser la carpeta EcoInvernadero.
-   - En InvernaderoIoT-EVA3-AndroidStudio.zip es la misma carpeta que se crea
-     al extraer el ZIP.
-   No seleccione el archivo .zip ni una carpeta que solo contenga otra carpeta.
-4. Espere a que termine "Gradle Sync".
-5. Arriba a la derecha elija el modulo "app" y un emulador o telefono.
+   - InvernaderoIoT-EVA3-AndroidStudio.zip: la carpeta donde extrajo el ZIP.
+   - EcoInvernadero.zip: la carpeta EcoInvernadero que se crea al extraer.
+   Verifique que dentro vea app/, gradle/, build.gradle.kts y
+   settings.gradle.kts a la vez. No elija el archivo .zip ni una carpeta que
+   solo contenga otra carpeta.
+4. Espere a que termine "Gradle Sync" en la barra inferior. La primera vez
+   descarga Gradle y puede tardar varios minutos.
+5. Arriba a la derecha elija el modulo "app" y el dispositivo Pixel_8 (o su
+   telefono con depuracion USB).
 6. Pulse el boton verde Run (triangulo).
 
-Si no aparece Run:
-  File > Sync Project with Gradle Files.
+SI EL BOTON RUN NO APARECE O ESTA GRIS
+--------------------------------------
+- Ejecute File > Sync Project with Gradle Files y revise la ventana Build.
+- Si no hay dispositivo: Tools > Device Manager > inicie Pixel_8, o conecte el
+  telefono con depuracion USB y acepte el aviso en el telefono.
+- Si aparece "SDK location not found": ambos ZIP ya incluyen local.properties
+  con la ruta del SDK de este equipo. Si abre el proyecto en otro PC, use
+  File > Project Structure > SDK Location y seleccione el Android SDK; Android
+  Studio reescribe local.properties. Tambien puede crear el archivo a mano:
+      sdk.dir=C\:/ruta/al/Android/Sdk
+- Si abrio un ZIP antiguo que no trae local.properties, aplique la linea
+  anterior; es la causa mas comun de que la app "no se pueda ejecutar".
 
-Si no hay emulador:
-  Tools > Device Manager > Create Device (por ejemplo Pixel 8, API 37).
-
-Si aparece un error de SDK:
-  File > Project Structure > SDK Location y seleccione el Android SDK.
-
-La version InvernaderoIoT-EVA3-AndroidStudio.zip ya incluye local.properties para
-este equipo; la version EcoInvernadero.zip es portable y Android Studio genera
-ese archivo al sincronizar.
+La version EcoInvernadero.zip ya incluye local.properties para este equipo.
+Si la comparte con otro PC, Android Studio lo regenera al sincronizar.
 
 Credencial inicial de la app:
   usuario: admin
