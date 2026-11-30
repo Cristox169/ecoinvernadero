@@ -9,4 +9,5 @@ app/google-services.json
 *.jks
 *.keystore
 emulator_*.log
-emulator_err*.log
+emulator_err*.logdocs/~$*
+**/~$*
