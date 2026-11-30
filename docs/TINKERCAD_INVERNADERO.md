@@ -32,6 +32,29 @@ lógica sin hardware.
 
 ## 2. Cableado
 
+![Diagrama de conexiones](tinkercad/diagrama_conexiones.png)
+
+Diagrama completo: [`tinkercad/diagrama_conexiones.png`](tinkercad/diagrama_conexiones.png)
+(vector editable en `tinkercad/diagrama_conexiones.svg`).
+
+El diagrama usa exactamente los pines del sketch. Para armarlo en Tinkercad:
+
+1. Arrastre el **Arduino Uno R3** y una **protoboard** al área de trabajo.
+2. Coloque a la derecha del Arduino el pulsador, los dos LEDs con sus
+   resistencias de 220 Ω, el zumbador, el HC-SR04 y el servo.
+3. Coloque a la izquierda el **LDR con su resistencia de 10 kΩ** y el
+   **potenciómetro** (estanque simulado).
+4. Una cada señal al pin indicado. Los **5 V** van al riel positivo y los
+   **GND** al riel negativo; recuerde que los rieles del protoboard no están
+   unidos entre sí, así que puentee `+` con `+` y `-` con `-`.
+5. El HC-SR04 no entrega una distancia manipulable en Tinkercad: el nivel se
+   controla con el potenciómetro (0 % = estanque vacío / alarma).
+
+> Este repositorio no crea ni modifica circuitos dentro de Tinkercad: el
+> montaje se arma en la cuenta del estudiante con este diagrama. Si pega el
+> enlace de solo lectura del circuito, se puede revisar contra el sketch sin
+> editarlo.
+
 | Componente | Pin del componente | Arduino Uno |
 |---|---|---|
 | HC-SR04 | VCC | 5V |

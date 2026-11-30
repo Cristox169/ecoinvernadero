@@ -274,7 +274,8 @@ Detalle de tramas, estados y códigos en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md
 | [`docs/CONTINGENCIA.md`](docs/CONTINGENCIA.md) | Operación sin red, colas, reconexión y recuperación. |
 | [`docs/PRUEBAS.md`](docs/PRUEBAS.md) | Pruebas unitarias, de emulador y de enlace TCP con resultados. |
 | [`docs/GUIA_RAPIDA.md`](docs/GUIA_RAPIDA.md) | Puesta en marcha paso a paso para la demostración. |
-| [`docs/TINKERCAD_INVERNADERO.md`](docs/TINKERCAD_INVERNADERO.md) | Montaje, cableado, código y pruebas del prototipo Arduino Uno en Tinkercad. |
+| [`docs/TINKERCAD_INVERNADERO.md`](docs/TINKERCAD_INVERNADERO.md) | Montaje, diagrama de conexiones, código y pruebas del prototipo Arduino Uno en Tinkercad. |
+| [`docs/tinkercad/diagrama_conexiones.png`](docs/tinkercad/diagrama_conexiones.png) | Diagrama visual de conexiones para armar el circuito en Tinkercad. |
 
 ## Pruebas realizadas
 
