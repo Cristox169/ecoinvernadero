@@ -39,7 +39,8 @@ Credencial inicial de la app:
   usuario: admin
   contrasena: Admin123!
 
-Para instalar sin Android Studio, use el APK:
-  adb install -r dist/EcoInvernadero-debug.apk
+Para instalar sin Android Studio, use el APK que viene en la raiz de este ZIP
+(EcoInvernadero-debug.apk) o en el repositorio (dist/):
+  adb install -r EcoInvernadero-debug.apk
 
 Documentacion completa: README.md y docs/GUIA_RAPIDA.md.

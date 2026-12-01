@@ -156,29 +156,7 @@ class MainActivity : AppCompatActivity() {
             enviarComando(texto)
         }
 
-        binding.btnSendThresholds.setOnClickListener {
-            val nivel = binding.sliderLevel.value.toInt()
-            val luz = binding.sliderLight.value.toInt()
-            val enviado = when {
-                demo?.isRunning() == true -> demo?.sendThresholds(nivel, luz) ?: false
-                link != null -> link?.sendThresholds(nivel, luz) ?: false
-                firebase != null -> firebase?.sendCommand("TH", nivel, luz) ?: false
-                else -> {
-                    toast("Active CONECTAR o DEMO primero")
-                    false
-                }
-            }
-            binding.tvControlStatus.text =
-                if (enviado) "Umbrales enviados: nivel mínimo $nivel % / luz $luz"
-                else "Sin enlace activo; no se pudo enviar"
-            SecurityManager.logEvent(
-                usuario,
-                "THRESHOLDS",
-                "Umbral solicitado: nivel $nivel % / luz $luz (enviado=$enviado)",
-                enviado
-            )
-            actualizarAuditoria()
-        }
+        binding.btnSendThresholds.setOnClickListener { enviarUmbrales() }
 
         binding.btnAudit.setOnClickListener { mostrarAuditoria() }
 
@@ -452,8 +430,8 @@ class MainActivity : AppCompatActivity() {
             link != null -> link?.sendCommand(limpio) ?: false
             firebase != null -> firebase?.sendCommand(limpio) ?: false
             else -> {
-                binding.tvControlStatus.text = "Sin enlace: use CONECTAR o DEMO"
-                toast("Sin enlace activo")
+                binding.tvControlStatus.text = "Sin enlace: active DEMO o CONECTAR"
+                ofrecerActivarDemo { enviarComando(limpio) }
                 return
             }
         }
@@ -466,6 +444,48 @@ class MainActivity : AppCompatActivity() {
         }
         SecurityManager.logEvent(usuario, "CMD", "Comando $limpio solicitado (enlace=${if (modoDemo) "DEMO" else "TCP"})", true)
         actualizarAuditoria()
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun enviarUmbrales() {
+        val nivel = binding.sliderLevel.value.toInt()
+        val luz = binding.sliderLight.value.toInt()
+        if (demo?.isRunning() != true && link == null && firebase == null) {
+            binding.tvControlStatus.text = "Sin enlace: active DEMO o CONECTAR"
+            ofrecerActivarDemo { enviarUmbrales() }
+            return
+        }
+        val enviado = when {
+            demo?.isRunning() == true -> demo?.sendThresholds(nivel, luz) ?: false
+            link != null -> link?.sendThresholds(nivel, luz) ?: false
+            else -> firebase?.sendCommand("TH", nivel, luz) ?: false
+        }
+        binding.tvControlStatus.text =
+            if (enviado) "Umbrales enviados: nivel mínimo $nivel % / luz $luz"
+            else "Sin enlace activo; no se pudo enviar"
+        SecurityManager.logEvent(
+            usuario,
+            "THRESHOLDS",
+            "Umbral solicitado: nivel $nivel % / luz $luz (enviado=$enviado)",
+            enviado
+        )
+        actualizarAuditoria()
+    }
+
+    private fun ofrecerActivarDemo(continuar: () -> Unit) {
+        AlertDialog.Builder(this)
+            .setTitle("Sin enlace activo")
+            .setMessage(
+                "Este botón necesita una conexión con la placa. Active el modo DEMO " +
+                    "para probarlo sin hardware o revise la IP en Ajustes."
+            )
+            .setNegativeButton("Cancelar", null)
+            .setNeutralButton("Ajustes") { _, _ -> seleccionarTab(3) }
+            .setPositiveButton("Activar DEMO") { _, _ ->
+                iniciarDemo()
+                continuar()
+            }
+            .show()
     }
 
     private fun confirmarBorrarColas() {
