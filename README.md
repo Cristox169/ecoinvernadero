@@ -90,7 +90,7 @@ EcoInvernadero/
 
 1. Descomprima el ZIP y abra la carpeta extraída. Los dos ZIP de entrega
    ([`dist/EcoInvernadero.zip`](dist/EcoInvernadero.zip) y
-   [`dist/InvernaderoIoT-EVA3-AndroidStudio.zip`](dist/InvernaderoIoT-EVA3-AndroidStudio.zip))
+   [`dist/EcoInvernadero-EVA3-AndroidStudio.zip`](dist/EcoInvernadero-EVA3-AndroidStudio.zip))
    incluyen `local.properties` con la ruta del SDK de este equipo.
 2. Android Studio → `File > Open` → seleccione la carpeta `EcoInvernadero`.
 3. Espere la sincronización de Gradle. Si no aparece Run:
@@ -293,8 +293,9 @@ Detalle de tramas, estados y códigos en [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md
 
 - [`dist/EcoInvernadero.zip`](dist/EcoInvernadero.zip): código fuente con la
   carpeta del proyecto en la raíz del ZIP (versión "extraer y abrir").
-- [`dist/InvernaderoIoT-EVA3-AndroidStudio.zip`](dist/InvernaderoIoT-EVA3-AndroidStudio.zip):
+- [`dist/EcoInvernadero-EVA3-AndroidStudio.zip`](dist/EcoInvernadero-EVA3-AndroidStudio.zip):
   el mismo código, plano, para abrir y ejecutar directamente en este equipo.
+  Incluye el APK en la raíz del ZIP.
 - Ambos incluyen `local.properties` con la ruta del SDK local; en otro PC
   Android Studio lo regenera desde `Project Structure > SDK Location`.
 - [`dist/EcoInvernadero-debug.apk`](dist/EcoInvernadero-debug.apk): APK ya

@@ -27,7 +27,7 @@ el ZIP y abra la CARPETA que contiene settings.gradle.kts.
 4. Elija el dispositivo Pixel_8 (o su telefono) y ejecute la configuracion
    "app".
 
-Ambos ZIP (EcoInvernadero.zip e InvernaderoIoT-EVA3-AndroidStudio.zip) ya
+Ambos ZIP (EcoInvernadero.zip e EcoInvernadero-EVA3-AndroidStudio.zip) ya
 incluyen local.properties con la ruta del SDK de este equipo. Si abre el
 proyecto en otro PC y aparece "SDK location not found", vaya a
 File > Project Structure > SDK Location y seleccione el Android SDK.

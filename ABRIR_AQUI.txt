@@ -8,7 +8,7 @@ PASOS
 1. Clic derecho sobre el ZIP > "Extraer todo" (o abrirlo y pulsar Extraer).
 2. En Android Studio: File > Open.
 3. Seleccione la carpeta que contiene settings.gradle.kts.
-   - InvernaderoIoT-EVA3-AndroidStudio.zip: la carpeta donde extrajo el ZIP.
+   - EcoInvernadero-EVA3-AndroidStudio.zip: la carpeta donde extrajo el ZIP.
    - EcoInvernadero.zip: la carpeta EcoInvernadero que se crea al extraer.
    Verifique que dentro vea app/, gradle/, build.gradle.kts y
    settings.gradle.kts a la vez. No elija el archivo .zip ni una carpeta que
